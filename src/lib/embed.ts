@@ -50,12 +50,13 @@ function videoIdOf(stream: Stream): string | null {
  *   https://youtu.be/<id>
  *   https://www.youtube.com/watch?v=<id>
  *   https://www.youtube.com/live/<id>   (the Share button on live streams)
+ *   https://www.youtube.com/embed/<id>  (the Share -> Embed code)
  */
 function youtubeVideoId(url: URL): string | null {
 	if (url.hostname === 'youtu.be') return url.pathname.slice(1);
 
-	const live = url.pathname.match(/^\/live\/([^/]+)/);
-	if (live) return live[1];
+	const pathId = url.pathname.match(/^\/(?:live|embed)\/([^/]+)/);
+	if (pathId) return pathId[1];
 
 	return url.searchParams.get('v');
 }
